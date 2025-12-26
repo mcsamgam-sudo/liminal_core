@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiMiN4L CORE v1.0</title>
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --dark-bg: #000000;
+            --terminal-font: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--neon-green);
+            font-family: var(--terminal-font);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Efecto de líneas de TV vieja (Scanlines) */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid var(--neon-green);
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            position: relative;
+            background: rgba(0, 10, 0, 0.9);
+        }
+
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            border-bottom: 2px solid var(--neon-green);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: #050505;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 10px;
+            box-sizing: border-box;
+            font-family: var(--terminal-font);
+            outline: none;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            flex: 1;
+            background: var(--neon-green);
+            color: black;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: var(--terminal-font);
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: white;
+            box-shadow: 0 0 15px white;
+        }
+
+        #output {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px dashed var(--neon-green);
+            min-height: 40px;
+            word-break: break-all;
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        .glitch-text {
+            font-size: 0.7em;
+            text-align: center;
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>LiMiN4L CORE</h1>
+        
+        <div class="section">
+            <label>> ACCESO_ENCRIPTACIÓN_DATOS:</label>
+            <textarea id="inputText" rows="3" placeholder="Ingresa texto aquí..."></textarea>
+            <div class="btn-group">
+                <button onclick="processBase64('encode')">Encriptar</button>
+                <button onclick="processBase64('decode')">Desencriptar</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>> GENERADOR_DE_PASSWORDS_SEGUROS:</label>
+            <div class="btn-group">
+                <button onclick="generatePass()">Generar Clave Maestra</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>> CONSOLA_SALIDA:</label>
+            <div id="output">Esperando comandos...</div>
+        </div>
+
+        <div class="glitch-text">SISTEMA OPERATIVO PROPIEDAD DE LIMIN4L ART CORP. 2025</div>
+    </div>
+
+    <script>
+        const outputDiv = document.getElementById('output');
+
+        function processBase64(mode) {
+            const input = document.getElementById('inputText').value;
+            try {
+                if (mode === 'encode') {
+                    outputDiv.innerText = btoa(input);
+                } else {
+                    outputDiv.innerText = atob(input);
+                }
+            } catch (e) {
+                outputDiv.innerText = "ERROR: Formato de datos inválido.";
+            }
+        }
+
+        function generatePass() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
+            let pass = "";
+            for (let i = 0; i < 16; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            outputDiv.innerText = "PASS_GEN: " + pass;
+        }
+    </script>
+</body>
+</html>
